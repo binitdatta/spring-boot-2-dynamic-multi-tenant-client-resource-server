@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS T_USER_ACTIVITY_HISTORY ( // login and api calls
+    ID BIGINT(20) AUTO_INCREMENT PRIMARY KEY,
+    MESSAGE_ID VARCHAR(200),
+    LOGIN_MODE VARCHAR(200), -- Native DB, IdP, Custom , Passthrough, Postman,
+    LOGIN_STATUS VARCHAR(200), -- Successful, Failed
+    LOGOUT_STATUS VARCHAR(200), -- Successful, Failed
+    USER_TYPE VARCHAR(200), -- Human / Robot
+    EVENT_TIMESTAMP TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Near Exact Timestamp when the event took place
+    HOST VARCHAR(200) , -- Remote IP
+    METHOD_PATH VARCHAR(200) , -- Request Path Plus HTTP Method GET / POST / PUT / DELETE etc
+    PARAM_USER_NAME VARCHAR(200) , -- Human and Robot username
+    USER_FIRST_NAME VARCHAR(200) ,
+    USER_LAST_NAME  VARCHAR(200) ,
+    USER_AGENT VARCHAR(200) , -- Browser Data , Java ** for Batch Jobs
+    ELAPSED_TIME VARCHAR(200) , -- How long it took to serve the request
+    ORGANIZATION_ID VARCHAR(200) , -- User's Primary Org ID
+    BUSINESS_UNIT VARCHAR(200) ,
+    LOCATION_ID VARCHAR(200),
+    STORE_ID VARCHAR(200) ,
+    REMOTE_ADDRESS VARCHAR(200) ,
+    REQUEST_METHOD VARCHAR(200) ,
+    RESPONSE_TIMESTAMP VARCHAR(200) ,
+    HTTP_STATUS_CODE VARCHAR(200) ,
+    SCHEME VARCHAR(200) ,
+    )  ENGINE=INNODB;
